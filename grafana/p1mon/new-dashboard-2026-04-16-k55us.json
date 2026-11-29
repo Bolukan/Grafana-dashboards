@@ -276,10 +276,11 @@
                     "axisBorderShow": false,
                     "axisCenteredZero": false,
                     "axisColorMode": "text",
-                    "axisLabel": "",
+                    "axisGridShow": true,
+                    "axisLabel": "kWh",
                     "axisPlacement": "auto",
-                    "barAlignment": 0,
-                    "barWidthFactor": 0.6,
+                    "barAlignment": 1,
+                    "barWidthFactor": 0.97,
                     "drawStyle": "bars",
                     "fillOpacity": 90,
                     "gradientMode": "none",
@@ -300,7 +301,7 @@
                     "spanNulls": false,
                     "stacking": {
                       "group": "A",
-                      "mode": "none"
+                      "mode": "normal"
                     },
                     "thresholdsStyle": {
                       "mode": "off"
@@ -319,7 +320,8 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "kwatth"
                 },
                 "overrides": []
               },
