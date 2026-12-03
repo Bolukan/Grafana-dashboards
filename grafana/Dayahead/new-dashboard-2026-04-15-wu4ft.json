@@ -767,10 +767,10 @@
         "1d"
       ],
       "fiscalYearStartMonth": 0,
-      "from": "2026-11-28T11:00:00.000Z",
+      "from": "now/d-1d",
       "hideTimepicker": false,
       "timezone": "Europe/Amsterdam",
-      "to": "2026-12-04T10:59:59.998Z"
+      "to": "now/d+1d"
     },
     "title": "Dynamische energieprijs per kwartier",
     "variables": []
