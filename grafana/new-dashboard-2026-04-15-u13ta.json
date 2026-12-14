@@ -148,7 +148,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -170,7 +170,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "import \"sql\"\r\nimport \"join\"\r\nimport \"influxdata/influxdb/secrets\"\r\n\r\nusername = secrets.get(key: \"MYSQL_USERNAME\")\r\npassword = secrets.get(key: \"MYSQL_PASSWORD\")\r\nmysql_server = secrets.get(key: \"MYSQL_SERVER\")\r\n\r\ndevices = sql.from(\r\n  driverName: \"mysql\",\r\n  dataSourceName: \"${username}:${password}@tcp(${mysql_server})/sensor\",\r\n  query: \"SELECT * FROM grafana\",\r\n)\r\n\r\ndata = from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"energy\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"protocol\"] == \"zigbee\")\r\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: true)\r\n  |\u003e increase()\r\n  |\u003e filter(fn: (r) =\u003e r[\"_value\"] != 0)\r\n  |\u003e group()\r\n\r\njoin.left(\r\n    left: data,\r\n    right: devices,\r\n    on: (l, r) =\u003e l.topic == r.topic,\r\n    as: (l, r) =\u003e ({l with location: r.location}),\r\n)\r\n  |\u003e group(columns: [\"_time\", \"_value\"], mode: \"except\")\r\n"
+                        "query": "import \"sql\"\r\nimport \"join\"\r\nimport \"influxdata/influxdb/secrets\"\r\nimport \"timezone\"\r\n\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\nusername = secrets.get(key: \"MYSQL_USERNAME\")\r\npassword = secrets.get(key: \"MYSQL_PASSWORD\")\r\nmysql_server = secrets.get(key: \"MYSQL_SERVER\")\r\n\r\ndevices = sql.from(\r\n  driverName: \"mysql\",\r\n  dataSourceName: \"${username}:${password}@tcp(${mysql_server})/sensor\",\r\n  query: \"SELECT * FROM grafana\",\r\n)\r\n\r\ndata = from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"energy\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"protocol\"] == \"zigbee\")\r\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: true)\r\n  |\u003e increase()\r\n  |\u003e filter(fn: (r) =\u003e r[\"_value\"] != 0)\r\n  |\u003e group()\r\n\r\njoin.left(\r\n    left: data,\r\n    right: devices,\r\n    on: (l, r) =\u003e l.topic == r.topic,\r\n    as: (l, r) =\u003e ({l with location: r.location}),\r\n)\r\n  |\u003e group(columns: [\"_time\", \"_value\"], mode: \"except\")\r\n"
                       },
                       "version": "v0"
                     },
@@ -232,7 +232,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -254,7 +254,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "import \"sql\"\r\nimport \"join\"\r\nimport \"influxdata/influxdb/secrets\"\r\n\r\nusername = secrets.get(key: \"MYSQL_USERNAME\")\r\npassword = secrets.get(key: \"MYSQL_PASSWORD\")\r\nmysql_server = secrets.get(key: \"MYSQL_SERVER\")\r\n\r\ndevices = sql.from(\r\n  driverName: \"mysql\",\r\n  dataSourceName: \"${username}:${password}@tcp(${mysql_server})/sensor\",\r\n  query: \"SELECT * FROM grafana\",\r\n)\r\n\r\ndata = from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"current\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"protocol\"] == \"zigbee\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"topic\"] == \"power41\")\r\n  |\u003e aggregateWindow(every: 1h, fn: mean, createEmpty: false)\r\n  |\u003e group()\r\n\r\njoin.left(\r\n    left: data,\r\n    right: devices,\r\n    on: (l, r) =\u003e l.topic == r.topic,\r\n    as: (l, r) =\u003e ({l with location: r.location}),\r\n)\r\n  |\u003e group(columns: [\"_time\", \"_value\"], mode: \"except\")\r\n"
+                        "query": "import \"sql\"\r\nimport \"join\"\r\nimport \"influxdata/influxdb/secrets\"\r\nimport \"timezone\"\r\n\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\nusername = secrets.get(key: \"MYSQL_USERNAME\")\r\npassword = secrets.get(key: \"MYSQL_PASSWORD\")\r\nmysql_server = secrets.get(key: \"MYSQL_SERVER\")\r\n\r\ndevices = sql.from(\r\n  driverName: \"mysql\",\r\n  dataSourceName: \"${username}:${password}@tcp(${mysql_server})/sensor\",\r\n  query: \"SELECT * FROM grafana\",\r\n)\r\n\r\ndata = from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"current\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"protocol\"] == \"zigbee\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"topic\"] == \"power41\")\r\n  |\u003e aggregateWindow(every: 1h, fn: mean, createEmpty: false)\r\n  |\u003e group()\r\n\r\njoin.left(\r\n    left: data,\r\n    right: devices,\r\n    on: (l, r) =\u003e l.topic == r.topic,\r\n    as: (l, r) =\u003e ({l with location: r.location}),\r\n)\r\n  |\u003e group(columns: [\"_time\", \"_value\"], mode: \"except\")\r\n"
                       },
                       "version": "v0"
                     },
@@ -349,7 +349,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       }
@@ -400,7 +400,20 @@
         ]
       }
     },
-    "links": [],
+    "links": [
+      {
+        "asDropdown": false,
+        "icon": "external link",
+        "includeVars": false,
+        "keepTime": false,
+        "tags": [],
+        "targetBlank": true,
+        "title": "Source (GitHub)",
+        "tooltip": "View source file in repository",
+        "type": "link",
+        "url": "https://github.com/Bolukan/Grafana-dashboards/blob/master/grafana/new-dashboard-2026-04-15-u13ta.json"
+      }
+    ],
     "liveNow": false,
     "preload": false,
     "tags": [
@@ -422,7 +435,7 @@
         "1d"
       ],
       "fiscalYearStartMonth": 0,
-      "from": "now-24h",
+      "from": "now/d-1d",
       "hideTimepicker": false,
       "timezone": "browser",
       "to": "now"
