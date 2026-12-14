@@ -5,27 +5,7 @@
     "name": "ddfj7bwd8xju2ob"
   },
   "spec": {
-    "annotations": [
-      {
-        "kind": "AnnotationQuery",
-        "spec": {
-          "builtIn": true,
-          "enable": true,
-          "hide": true,
-          "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations \u0026 Alerts",
-          "query": {
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "group": "grafana",
-            "kind": "DataQuery",
-            "spec": {},
-            "version": "v0"
-          }
-        }
-      }
-    ],
+    "annotations": [],
     "cursorSync": "Off",
     "description": "",
     "editable": true,
@@ -1107,7 +1087,9 @@
     "liveNow": false,
     "preload": false,
     "tags": [
-      "p1mon"
+      "Influxdb",
+      "p1mon",
+      "api"
     ],
     "timeSettings": {
       "autoRefresh": "15m",
