@@ -48,7 +48,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Electrical\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -147,7 +147,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -169,7 +169,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"OnOff\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"OnOff\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -262,7 +262,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -284,7 +284,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Humidity\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Humidity\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -377,7 +377,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -399,7 +399,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Powergas\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Powergas\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -492,7 +492,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -514,7 +514,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Temperature\" or r[\"_measurement\"] == \"Humidity\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Temperature\" or r[\"_measurement\"] == \"Humidity\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -607,7 +607,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -629,7 +629,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Diagnostics\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Diagnostics\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -722,7 +722,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -744,7 +744,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Occupancy\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Occupancy\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -843,7 +843,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -865,7 +865,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Power\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"Power\")\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -964,7 +964,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       },
@@ -986,7 +986,7 @@
                       "group": "influxdb",
                       "kind": "DataQuery",
                       "spec": {
-                        "query": "from(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e group(columns: [\"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: sum, createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
+                        "query": "import \"timezone\"\r\noption location = timezone.location(name: \"Europe/Amsterdam\")\r\n\r\nfrom(bucket: \"Residence\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e group(columns: [\"_field\", \"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: count, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e group(columns: [\"_measurement\"])\r\n  |\u003e aggregateWindow(every: 1d, fn: sum, timeSrc: \"_start\", createEmpty: false)\r\n  |\u003e yield(name: \"count\")"
                       },
                       "version": "v0"
                     },
@@ -1017,7 +1017,7 @@
                     "axisColorMode": "text",
                     "axisLabel": "",
                     "axisPlacement": "auto",
-                    "barAlignment": -1,
+                    "barAlignment": 1,
                     "barWidthFactor": 0.9,
                     "drawStyle": "bars",
                     "fillOpacity": 50,
@@ -1078,7 +1078,7 @@
                 }
               }
             },
-            "version": "13.0.0"
+            "version": "13.0.2"
           }
         }
       }
@@ -1207,7 +1207,20 @@
         ]
       }
     },
-    "links": [],
+    "links": [
+      {
+        "asDropdown": false,
+        "icon": "external link",
+        "includeVars": false,
+        "keepTime": false,
+        "tags": [],
+        "targetBlank": true,
+        "title": "Source (GitHub)",
+        "tooltip": "View source file in repository",
+        "type": "link",
+        "url": "https://github.com/Bolukan/Grafana-dashboards/blob/master/grafana/Influxdb%20Stats/new-dashboard-2026-04-16-64jtx.json"
+      }
+    ],
     "liveNow": false,
     "preload": false,
     "tags": [],
@@ -1228,7 +1241,7 @@
       "fiscalYearStartMonth": 0,
       "from": "now/d-7d",
       "hideTimepicker": false,
-      "timezone": "utc",
+      "timezone": "browser",
       "to": "now/d"
     },
     "title": "Influxdb records count",
