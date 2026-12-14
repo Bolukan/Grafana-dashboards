@@ -5,27 +5,7 @@
     "name": "dfg6i3a40b7bb4b"
   },
   "spec": {
-    "annotations": [
-      {
-        "kind": "AnnotationQuery",
-        "spec": {
-          "builtIn": true,
-          "enable": true,
-          "hide": true,
-          "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations \u0026 Alerts",
-          "query": {
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "group": "grafana",
-            "kind": "DataQuery",
-            "spec": {},
-            "version": "v0"
-          }
-        }
-      }
-    ],
+    "annotations": [],
     "cursorSync": "Off",
     "description": "",
     "editable": true,
@@ -80,7 +60,7 @@
                     "axisLabel": "",
                     "axisPlacement": "auto",
                     "barAlignment": 1,
-                    "barWidthFactor": 0.7,
+                    "barWidthFactor": 0.9,
                     "drawStyle": "bars",
                     "fillOpacity": 80,
                     "gradientMode": "none",
@@ -107,6 +87,7 @@
                       "mode": "off"
                     }
                   },
+                  "decimals": 1,
                   "displayName": "${__field.name}",
                   "thresholds": {
                     "mode": "absolute",
@@ -120,7 +101,8 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "kwatth"
                 },
                 "overrides": []
               },
@@ -158,7 +140,7 @@
                 "kind": "ElementReference",
                 "name": "panel-1"
               },
-              "height": 12,
+              "height": 10,
               "width": 24,
               "x": 0,
               "y": 0
