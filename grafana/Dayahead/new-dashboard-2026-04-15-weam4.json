@@ -190,7 +190,175 @@
                 }
               }
             },
-            "version": "13.0.1"
+            "version": "13.0.2"
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "afi2bb1dyhm2oc"
+                      },
+                      "group": "marcusolsson-json-datasource",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "cacheDurationSeconds": 300,
+                        "fields": [
+                          {
+                            "jsonPath": "$.hourly.wind_speed_120m[*]",
+                            "language": "jsonpath",
+                            "name": "wind_speed_120m",
+                            "type": "number"
+                          },
+                          {
+                            "jsonPath": "$.hourly.time[*]",
+                            "language": "jsonpath",
+                            "name": "time",
+                            "type": "time"
+                          }
+                        ],
+                        "method": "GET",
+                        "params": [
+                          [
+                            "hourly",
+                            "wind_speed_120m"
+                          ],
+                          [
+                            "latitude",
+                            "52.0283"
+                          ],
+                          [
+                            "longitude",
+                            "5.1667"
+                          ],
+                          [
+                            "tilt",
+                            "30"
+                          ],
+                          [
+                            "azimuth",
+                            "-24"
+                          ],
+                          [
+                            "wind_speed_unit",
+                            "ms"
+                          ]
+                        ],
+                        "queryParams": "",
+                        "urlPath": "/v1/forecast"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "",
+          "id": 6,
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "Source data",
+              "url": "https://api.open-meteo.com/v1/forecast?hourly=direct_radiation\u0026latitude=52.0283\u0026longitude=5.1667\u0026tilt=30\u0026azimuth=-24"
+            }
+          ],
+          "title": "Direct Radiation Open-Meteo",
+          "vizConfig": {
+            "group": "timeseries",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 25,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "stepAfter",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "auto",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
+                  },
+                  "unit": "velocityms"
+                },
+                "overrides": []
+              },
+              "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "timezone": [
+                  "browser"
+                ],
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                }
+              }
+            },
+            "version": "13.0.2"
           }
         }
       }
@@ -210,6 +378,19 @@
               "width": 24,
               "x": 0,
               "y": 0
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-6"
+              },
+              "height": 11,
+              "width": 24,
+              "x": 0,
+              "y": 11
             }
           }
         ]
